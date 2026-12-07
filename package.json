@@ -10,8 +10,17 @@
     "start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.6.1",
-    "astro": "^5.16.5",
-    "sharp": "^0.34.5"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "pnpm": {
+    "overrides": {
+      "picomatch@<2.3.2": "^2.3.2",
+      "source-map-js@<1.2.2": "^1.2.2"
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }
