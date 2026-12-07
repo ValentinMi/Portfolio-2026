@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const experiencesCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/experiences' }),
   schema: z.object({
     company: z.string(),
     position: z.string(),
@@ -12,7 +14,7 @@ const experiencesCollection = defineCollection({
 });
 
 const projectsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     image: z.string().optional(),
@@ -24,7 +26,7 @@ const projectsCollection = defineCollection({
 });
 
 const skillsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/skills' }),
   schema: z.object({
     category: z.string(),
     order: z.number(),
@@ -35,7 +37,7 @@ const skillsCollection = defineCollection({
 });
 
 const aboutCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/about' }),
   schema: z.object({
     title: z.string(),
     hook: z.string(),

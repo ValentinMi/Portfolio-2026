@@ -21,6 +21,7 @@ This is an Astro 5.x static portfolio site using TypeScript strict mode.
 
 ```
 src/
+├── content.config.ts          # Content collections (glob loaders + Zod schemas)
 ├── pages/index.astro          # Single-page app entry, profile data
 ├── layouts/Layout.astro       # Global layout, SEO, CSS variables
 ├── components/
@@ -31,8 +32,7 @@ src/
 │   ├── Skills.astro           # Tech icons grid (DevIcons CDN)
 │   ├── Projects.astro         # Project cards with tech tags
 │   └── Contact.astro          # CTA section + footer
-└── content/                   # Astro Content Collections
-    ├── config.ts              # Zod schemas
+└── content/                   # Astro Content Collections data
     ├── experiences/*.md
     ├── projects/*.md
     ├── skills/*.json
@@ -48,7 +48,7 @@ src/
 | skills | data | JSON | `src/content/skills/*.json` |
 | about | data | JSON | `src/content/about/*.json` |
 
-Content schemas are defined in `src/content/config.ts` using Zod.
+Collections are defined in `src/content.config.ts` with `glob()` loaders and Zod schemas imported from `astro/zod` (Astro 7, Node 24 — see `.nvmrc`).
 
 ### Styling
 
